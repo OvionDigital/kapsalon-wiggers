@@ -21,6 +21,10 @@ import {
 import { cookieFirstScript, googleAnalyticsId } from "../data/cookies";
 import { parseDagenEngels, parseTijden } from "../lib/openingstijden";
 import { getSalonId, getTelHref } from "../lib/salon";
+import {
+  specialOpeningHoursSpecification,
+  toonFeestdagen,
+} from "../lib/feestdagen";
 
 interface Props {
   title: string;
@@ -78,6 +82,11 @@ const structuredData = {
     addressCountry: "NL",
   },
   openingHoursSpecification,
+  // Afwijkende tijden rond de feestdagen (src/data/feestdagen.ts), alleen
+  // zolang die periode loopt.
+  ...(toonFeestdagen() && {
+    specialOpeningHoursSpecification: specialOpeningHoursSpecification(),
+  }),
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: reviews.score,

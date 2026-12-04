@@ -1,0 +1,33 @@
+---
+/**
+ * FeestdagenMelding — korte regel in de boekingskaart (hero en
+ * afspraakdialoog) die naar het feestdagenblok op de contactpagina linkt.
+ * Zelfde zichtbaarheidsregels als FeestdagenBlok.
+ */
+import { feestdagen } from "../data/feestdagen";
+import { feestdagenVerloopt, toonFeestdagen } from "../lib/feestdagen";
+
+const tonen = toonFeestdagen();
+---
+
+{
+  tonen && (
+    <p
+      class="mt-3 rounded-md bg-gold-light/40 px-2.5 py-2 text-small text-ink"
+      data-feestdagen-verloopt={feestdagenVerloopt()}
+    >
+      {feestdagen.melding}.{" "}
+      <a
+        href={feestdagen.linkHref}
+        class="font-semibold text-burgundy underline underline-offset-4 transition-colors duration-(--transition-duration) hover:text-burgundy-dark"
+        data-feestdagen-link
+      >
+        {feestdagen.meldingLink}
+      </a>
+    </p>
+  )
+}
+
+<script>
+  import "../scripts/feestdagen";
+</script>

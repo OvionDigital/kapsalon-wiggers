@@ -1,5 +1,6 @@
 ---
 import Openingstijden from "../Openingstijden.astro";
+import FeestdagenBlok from "../FeestdagenBlok.astro";
 import { vestigingen } from "../../data/vestigingen";
 import { openingstijdenSectie } from "../../data/home";
 import { parkerenNotitie } from "../../data/contact";
@@ -54,6 +55,12 @@ const mapsHref = getGoogleMapsHref(
          in een 12-koloms grid, verticaal gecentreerd op 10 kolommen breed
          (col-start-2), i.p.v. de volle containerbreedte. */
     }
+    {
+      /* Afwijkende tijden rond de feestdagen, op dezelfde 10 kolommen als
+         de kaart. Rendert niets buiten de periode uit feestdagen.ts. */
+    }
+    <FeestdagenBlok />
+
     <div class="grid md:grid-cols-12">
       <div class="relative mt-16 md:col-span-10 md:col-start-2 md:mt-14">
         {

@@ -1,5 +1,6 @@
 ---
 import Openingstijden from "../Openingstijden.astro";
+import FeestdagenMelding from "../FeestdagenMelding.astro";
 import { vestigingen } from "../../data/vestigingen";
 import { getTelHref } from "../../lib/salon";
 
@@ -79,5 +80,6 @@ const chromeClass = bare ? "" : "rounded-md bg-white p-5";
 
   <div class="mt-3 border-t border-border pt-3">
     <Openingstijden compact={compacteTijden} />
+    <FeestdagenMelding />
   </div>
 </div>

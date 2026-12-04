@@ -1,0 +1,64 @@
+---
+/**
+ * FeestdagenBlok — afwijkende openingstijden rond de feestdagen, in de sectie
+ * "Openingstijden & locatie" (home en contact), op dezelfde 10 kolommen als
+ * de kaart eronder. Inhoud uit src/data/feestdagen.ts. Rendert niets meer na
+ * `zichtbaarTot`; het script verbergt het in de browser als de build van vóór
+ * die datum is.
+ */
+import { feestdagen } from "../data/feestdagen";
+import {
+  feestdagLabel,
+  feestdagenVerloopt,
+  toonFeestdagen,
+} from "../lib/feestdagen";
+import { parseTijden } from "../lib/openingstijden";
+
+const tonen = toonFeestdagen();
+---
+
+{
+  tonen && (
+    <div
+      class="grid md:grid-cols-12"
+      data-feestdagen-verloopt={feestdagenVerloopt()}
+    >
+      <div
+        id="feestdagen"
+        class="mt-10 scroll-mt-(--header-height) rounded-md bg-white p-8 md:col-span-10 md:col-start-2 md:mt-14 md:flex md:gap-12 lg:gap-20"
+        data-reveal-fade
+      >
+        <div class="md:w-2/5 md:shrink-0">
+          <h3>{feestdagen.titel}</h3>
+          <p class="mt-3 text-(length:--text-body) text-(--color-body)">
+            {feestdagen.intro}
+          </p>
+          <p class="mt-3 font-semibold text-burgundy">{feestdagen.groet}</p>
+        </div>
+
+        <dl class="mt-6 flex flex-1 flex-col gap-1 md:mt-0">
+          {feestdagen.dagen.map((dag) => {
+            const gesloten = parseTijden(dag.tijden) === null;
+            return (
+              <div class="flex items-baseline justify-between gap-4 rounded-lg px-3 py-2 text-(length:--text-body) odd:bg-cream">
+                <dt class="font-medium text-ink">{feestdagLabel(dag)}</dt>
+                <dd
+                  class:list={[
+                    "m-0 whitespace-nowrap",
+                    gesloten ? "text-muted" : "text-(--color-body)",
+                  ]}
+                >
+                  {dag.tijden}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import "../scripts/feestdagen";
+</script>
