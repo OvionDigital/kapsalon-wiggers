@@ -1,10 +1,12 @@
 # Security-headers voor alle pagina's (Cloudflare Pages leest dit bestand).
-# Geen Content-Security-Policy: met CookieFirst, Google Analytics, Adobe Fonts,
-# Turnstile en Google Maps is een strikte CSP foutgevoelig. Eventueel later
-# eerst als Content-Security-Policy-Report-Only proberen.
+# CSP: alleen de adressen hieronder mogen iets laden. Een nieuwe tool (ook via Google Tag
+# Manager) moet er eerst bij, anders blokkeert de browser hem. 'unsafe-inline' is voor de inline
+# scripts van Astro en Google. "! Access-Control-Allow-Origin" haalt de * van Cloudflare Pages weg.
 # HSTS bewust zonder includeSubDomains: webmail/autodiscover draaien bij
 # Nowonline en zijn mogelijk niet (overal) via https bereikbaar.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.cookiefirst.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://*.cookiefirst.com https://use.typekit.net https://p.typekit.net; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://www.google.com https://www.google.nl https://*.cookiefirst.com; font-src 'self' data: https://use.typekit.net; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.google.nl https://*.cookiefirst.com https://challenges.cloudflare.com; media-src 'self'; frame-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  ! Access-Control-Allow-Origin
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
